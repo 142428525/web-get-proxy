@@ -1,1 +1,2 @@
-# web-get-proxy
+# GET请求代理
+实现一个部署在Cloudflare上的GET请求代理Serverless。
