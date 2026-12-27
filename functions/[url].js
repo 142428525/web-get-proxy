@@ -1,8 +1,9 @@
 export function onRequest(context) {
 	let tmp = "https://";
-	fetch(context.params.url)
+	tmp = `${tmp}${context.params.url}`;
+	fetch(tmp)
 		.then((response) => response.json())
-		.then((data) => tmp = `${tmp}${context.params.url}\nData: ${data}`)
-		.catch((error) => tmp = `${tmp}${context.params.url}\nError: ${error}`);
+		.then((data) => tmp = `${tmp}\nData: ${data}`)
+		.catch((error) => tmp = `${tmp}\nError: ${error}`);
 	return new Response(tmp);
 }
