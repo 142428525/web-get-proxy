@@ -3,7 +3,7 @@ export async function onRequest(context) {
 	tmp = `${tmp}${context.params.url}`;
 	await fetch(tmp)
 		.then((response) => response.text())
-		.then((data) => tmp = `${data}`)
+		.then((data) => tmp = data)
 		.catch((error) => tmp = "");
 	return new Response(tmp);
 }
